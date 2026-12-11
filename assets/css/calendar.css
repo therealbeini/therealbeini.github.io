@@ -1,0 +1,156 @@
+/* Booking calendar, shared by tennis.html and badminton.html */
+
+:root {
+	--court1: linear-gradient(45deg,
+			rgba(16, 16, 199, 0.35) 25%,
+			transparent 25%,
+			transparent 50%,
+			rgba(16, 16, 199, 0.35) 50%,
+			rgba(16, 16, 199, 0.35) 75%,
+			transparent 75%,
+			transparent);
+	--court2: linear-gradient(45deg,
+			rgba(199, 16, 40, 0.35) 25%,
+			transparent 25%,
+			transparent 50%,
+			rgba(199, 16, 40, 0.35) 50%,
+			rgba(199, 16, 40, 0.35) 75%,
+			transparent 75%,
+			transparent);
+	--both-courts: linear-gradient(45deg,
+			rgba(16, 16, 199, 0.5) 25%,
+			transparent 25%,
+			transparent 50%,
+			rgba(16, 16, 199, 0.5) 50%,
+			rgba(16, 16, 199, 0.5) 75%,
+			transparent 75%,
+			transparent),
+		linear-gradient(45deg,
+			rgba(199, 16, 40, 0.4) 0%,
+			transparent 0%,
+			transparent 25%,
+			rgba(199, 16, 40, 0.4) 25%,
+			rgba(199, 16, 40, 0.4) 50%,
+			transparent 50%,
+			transparent 75%,
+			rgba(199, 16, 40, 0.4) 75%,
+			rgba(199, 16, 40, 0.4) 100%);
+}
+
+.calendar {
+	width: 100%;
+	margin-top: 5px;
+	border-collapse: collapse;
+	table-layout: fixed;
+}
+
+.calendar th,
+.calendar td {
+	padding: 1px;
+	text-align: center;
+	position: relative;
+	border-right: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.calendar th:last-child,
+.calendar td:last-child {
+	border-right: none;
+}
+
+.calendar th:first-child {
+	width: 8em;
+}
+
+.calendar td:first-child {
+	white-space: nowrap;
+}
+
+.calendar tbody tr:first-child {
+	border-top: solid 1px #eee;
+}
+
+.calendar .court1,
+.calendar .court2 {
+	background-size: 20px 20px;
+}
+
+.calendar .court1 {
+	background-image: var(--court1);
+}
+
+.calendar .court2 {
+	background-image: var(--court2);
+}
+
+.calendar .court1.court2 {
+	background-image: var(--both-courts);
+}
+
+.heading-container {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 1em 2em;
+	margin-bottom: 1em;
+}
+
+.heading-container h3 {
+	margin: 0;
+}
+
+.legend {
+	display: flex;
+	flex-shrink: 0;
+	gap: 10px;
+}
+
+.legend-item {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.legend-box {
+	width: 20px;
+	height: 20px;
+	border-radius: 3px;
+}
+
+/* Read by screen readers, not shown */
+.visually-hidden {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+@media only screen and (max-width: 600px) {
+	.heading-container {
+		flex-direction: column;
+		align-items: flex-start;
+	}
+
+	.calendar th:first-child {
+		width: 74px;
+	}
+
+	.calendar th::before {
+		content: attr(data-abbr);
+		display: block;
+	}
+
+	.calendar th {
+		font-size: 12px;
+		padding: 2px;
+	}
+
+	.calendar th span {
+		display: none;
+	}
+
+	.calendar td {
+		font-size: 12px;
+	}
+}
