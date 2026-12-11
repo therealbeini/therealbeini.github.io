@@ -126,28 +126,36 @@
 	white-space: nowrap;
 }
 
-@media only screen and (max-width: 600px) {
-	.heading-container {
-		flex-direction: column;
-		align-items: flex-start;
-	}
+/* Switch by the space the calendar really has, not the screen width */
+section:has(> .calendar) {
+	container-type: inline-size;
+}
 
-	.calendar th:first-child {
-		width: 74px;
-	}
-
+/* Too narrow for "Donnerstag": show Mo, Di, ... and put the legend under the heading */
+@container (max-width: 840px) {
 	.calendar th::before {
 		content: attr(data-abbr);
 		display: block;
 	}
 
+	.calendar th span {
+		display: none;
+	}
+
+	.heading-container {
+		flex-direction: column;
+		align-items: flex-start;
+	}
+}
+
+@media only screen and (max-width: 600px) {
+	.calendar th:first-child {
+		width: 74px;
+	}
+
 	.calendar th {
 		font-size: 12px;
 		padding: 2px;
-	}
-
-	.calendar th span {
-		display: none;
 	}
 
 	.calendar td {
