@@ -36,7 +36,7 @@
 		// Toggle.
 			$(
 				'<div id="navToggle">' +
-					'<a href="#navPanel" class="toggle"></a>' +
+					'<a href="#navPanel" class="toggle" aria-label="Menü"></a>' +
 				'</div>'
 			)
 				.appendTo($body);
