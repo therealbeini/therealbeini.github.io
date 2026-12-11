@@ -1,5 +1,17 @@
 @import url("fontawesome-all.min.css");
-@import url("https://fonts.googleapis.com/css?family=Oleo+Script:400|Open+Sans:300,300italic,600,600italic,800");
+@font-face {
+	font-family: 'Oleo Script';
+	font-style: normal;
+	font-weight: 400;
+	src: url("../webfonts/oleo-script-latin.woff2") format("woff2");
+}
+
+@font-face {
+	font-family: 'Open Sans';
+	font-style: normal;
+	font-weight: 300 800;
+	src: url("../webfonts/open-sans-latin.woff2") format("woff2");
+}
 
 /*
 	Verti by HTML5 UP
