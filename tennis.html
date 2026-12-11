@@ -1,139 +1,16 @@
 <!DOCTYPE HTML>
-<html>
+<html lang="de">
 
 <head>
 	<title>Sporttreff Hagenbach</title>
 	<meta charset="utf-8" />
-	<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
 	<link rel="stylesheet" href="assets/css/main.css" />
-	<script src="assets/js/slideshow.js" defer></script>
+	<link rel="stylesheet" href="assets/css/calendar.css" />
 	<style>
-		.first-column {
-			width: auto;
-		}
-
-		table {
-			border-collapse: collapse;
-			width: 100%;
-		}
-
-		.calendar {
-			width: 100%;
-			margin-top: 5px;
-			border-collapse: collapse;
-			table-layout: fixed;
-		}
-
-		.calendar th,
-		.calendar td {
-			padding: 1px;
-			text-align: center;
-			position: relative;
-			border-right: 1px solid rgba(0, 0, 0, 0.1);
-		}
-
-		.calendar th:last-child,
-		.calendar td:last-child {
-			border-right: none;
-		}
-
-		.calendar td.crossed1 {
-			background: linear-gradient(45deg,
-					rgba(16, 16, 199, 0.35) 25%,
-					transparent 25%,
-					transparent 50%,
-					rgba(16, 16, 199, 0.35) 50%,
-					rgba(16, 16, 199, 0.35) 75%,
-					transparent 75%,
-					transparent);
-			background-size: 20px 20px;
-		}
-
-		.calendar td.crossed2 {
-			background: linear-gradient(45deg,
-					rgba(199, 16, 40, 0.35) 25%,
-					transparent 25%,
-					transparent 50%,
-					rgba(199, 16, 40, 0.35) 50%,
-					rgba(199, 16, 40, 0.35) 75%,
-					transparent 75%,
-					transparent);
-			background-size: 20px 20px;
-		}
-
-		.calendar td.crossed3 {
-			background:
-				linear-gradient(45deg,
-					rgba(16, 16, 199, 0.5) 25%,
-					transparent 25%,
-					transparent 50%,
-					rgba(16, 16, 199, 0.5) 50%,
-					rgba(16, 16, 199, 0.5) 75%,
-					transparent 75%,
-					transparent),
-				linear-gradient(45deg,
-					rgba(199, 16, 40, 0.4) 0%,
-					transparent 0%,
-					transparent 25%,
-					rgba(199, 16, 40, 0.4) 25%,
-					rgba(199, 16, 40, 0.4) 50%,
-					transparent 50%,
-					transparent 75%,
-					rgba(199, 16, 40, 0.4) 75%,
-					rgba(199, 16, 40, 0.4) 100%);
-			background-size: 20px 20px;
-		}
-
-		@media only screen and (max-width: 600px) {
-			.calendar th::before {
-				content: attr(data-abbr);
-				display: block;
-			}
-
-			.calendar th {
-				font-size: 12px;
-				padding: 2px;
-			}
-
-			.calendar th span {
-				display: none;
-			}
-
-			.calendar td {
-				font-size: 12px;
-			}
-
-			.calendar {
-				table-layout: fixed;
-				border-collapse: collapse;
-				width: 100%;
-			}
-		}
-
-		.slideshow {
-			max-width: 600px;
-			margin: 0 auto;
-		}
-
-		.slideshow__item img {
-			width: 100%;
-			height: auto;
-		}
-
-		.heading-container {
-			display: flex;
-			justify-content: space-between;
-			align-items: center;
-		}
-
-		.legend {
-			display: flex;
-			gap: 20px;
-		}
-
 		.legend-item {
 			cursor: pointer;
-			padding: 8px 12px;
+			padding: 4px 12px;
 			border: 1px solid #ccc;
 			border-radius: 4px;
 			background-color: #f9f9f9;
@@ -149,25 +26,37 @@
 			transform: scale(0.95);
 		}
 
-		.legend-item.active#tennisplatz1 {
+		#tennisplatz1:has(:checked) {
 			background-color: rgba(16, 16, 199, 0.1);
 			border-color: rgba(16, 16, 199, 0.35);
 		}
 
-		.legend-item.active#tennisplatz2 {
+		#tennisplatz2:has(:checked) {
 			background-color: rgba(199, 16, 40, 0.1);
 			border-color: rgba(199, 16, 40, 0.35);
 		}
 
-		.legend-item#alle.active {
+		#alle:has(:checked) {
 			background-color: rgba(0, 0, 0, 0.2);
 			border-color: rgba(0, 0, 0, 0.5);
 		}
 
-		.legend-box {
-			width: 20px;
-			height: 20px;
-			display: inline-block;
+		.legend-item:has(:focus-visible) {
+			outline: 2px solid var(--green);
+		}
+
+		/* Court filter: show only the bookings of the chosen court */
+		section:has(#tennisplatz1 :checked) .calendar .court1 {
+			background-image: var(--court1);
+		}
+
+		section:has(#tennisplatz2 :checked) .calendar .court2 {
+			background-image: var(--court2);
+		}
+
+		section:has(#tennisplatz1 :checked) .calendar td:not(:first-child, .court1),
+		section:has(#tennisplatz2 :checked) .calendar td:not(:first-child, .court2) {
+			visibility: hidden;
 		}
 
 		@media (max-width: 600px) {
@@ -182,10 +71,6 @@
 
 			.legend-item#tennisplatz2::after {
 				content: "Platz 2";
-			}
-
-			.legend-item#alle {
-				margin-right: 1.5rem;
 			}
 		}
 	</style>
@@ -217,278 +102,217 @@
 		<!-- Main -->
 		<div id="main-wrapper">
 			<div class="container">
-				<div id="content">
-					<!-- Content -->
-					<article>
-						<h2>Tennis</h2>
-						<p>Tennis ist ein spannender und vielseitiger Sport, der sowohl drinnen als auch
-							draußen gespielt werden
-							kann.
-							In unserer Tennishalle stehen Ihnen <strong>zwei moderne
-								Indoor-Tennisplätze</strong> zur Verfügung,
-							sodass Sie das ganze Jahr über unabhängig vom Wetter spielen können.
-							Unsere modernen Indoor-Tennisplätze verfügen über einen gelenkschonenden
-							Bodenbelag, der eine sichere und
-							angenehme Spielerfahrung bietet, auch bei intensiveren Matches.
-							Zudem sorgt die LED-Beleuchtung in der Halle für eine gleichmäßige
-							Ausleuchtung und optimale
-							Sichtverhältnisse, ohne die Augen zu belasten.
-							Ob für Anfänger oder erfahrene Spieler, bei uns finden Sie die perfekte
-							Umgebung, um Ihr Spiel zu
-							verbessern, neue Techniken zu erlernen oder einfach nur Spaß zu haben.
-							Besuchen Sie uns und erleben Sie Tennis in einer modernen und komfortablen
-							Atmosphäre!</p>
+				<div class="row gtr-200">
+					<div class="col-7 col-12-medium">
+						<article>
+							<h2>Tennis</h2>
+							<p>Tennis ist ein spannender und vielseitiger Sport, der sowohl drinnen als auch
+								draußen gespielt werden
+								kann.
+								In unserer Tennishalle stehen Ihnen <strong>zwei moderne
+									Indoor-Tennisplätze</strong> zur Verfügung,
+								sodass Sie das ganze Jahr über unabhängig vom Wetter spielen können.
+								Unsere modernen Indoor-Tennisplätze verfügen über einen gelenkschonenden
+								Bodenbelag, der eine sichere und
+								angenehme Spielerfahrung bietet, auch bei intensiveren Matches.
+								Zudem sorgt die LED-Beleuchtung in der Halle für eine gleichmäßige
+								Ausleuchtung und optimale
+								Sichtverhältnisse, ohne die Augen zu belasten.
+								Ob für Anfänger oder erfahrene Spieler, bei uns finden Sie die perfekte
+								Umgebung, um Ihr Spiel zu
+								verbessern, neue Techniken zu erlernen oder einfach nur Spaß zu haben.
+								Besuchen Sie uns und erleben Sie Tennis in einer modernen und komfortablen
+								Atmosphäre!</p>
 
-						<p> Wir möchten Sie darauf hinweisen, dass auf unseren Indoor-Tennisplätzen
-							<strong>keine
-								Sandplatzschuhe</strong> getragen werden dürfen, um den speziellen
-							Bodenbelag zu schonen und eine
-							sichere Spielfläche zu gewährleisten.
-							Zudem bitten wir darum, in der Halle keine Getränke mitzubringen, ausgenommen
-							Mineralwasser.
-							So können wir eine angenehme und saubere Umgebung für alle Spieler
-							garantieren.
-							Vielen Dank für Ihr Verständnis und Ihre Kooperation!
-						</p>
-					</article>
+							<p> Wir möchten Sie darauf hinweisen, dass auf unseren Indoor-Tennisplätzen
+								<strong>keine
+									Sandplatzschuhe</strong> getragen werden dürfen, um den speziellen
+								Bodenbelag zu schonen und eine
+								sichere Spielfläche zu gewährleisten.
+								Zudem bitten wir darum, in der Halle keine Getränke mitzubringen, ausgenommen
+								Mineralwasser.
+								So können wir eine angenehme und saubere Umgebung für alle Spieler
+								garantieren.
+								Vielen Dank für Ihr Verständnis und Ihre Kooperation!
+							</p>
+						</article>
+					</div>
+					<div class="col-5 col-12-medium">
+						<img class="photo" src="images/tennis.jpg" alt="Tennisschläger und Bälle auf dem Platz">
+					</div>
 				</div>
 			</div>
 		</div>
 
 		<div id="secondary-wrapper">
+
+			<!-- Prices -->
 			<div class="container">
 				<div class="row gtr-200">
-					<div class="col-6 col-12-medium">
-						<div id="sidebar">
-							<section>
-								<!-- Slideshow Container -->
-								<div class="slideshow">
-									<div class="slideshow__list">
-										<!-- Slide 1 -->
-										<div class="slideshow__item">
-											<img src="images/tennis.jpg" alt="Image 1">
-										</div>
-										<!-- Slide 2 -->
-										<div class="slideshow__item">
-											<img src="images/tennis.jpg" alt="Image 2">
-										</div>
-										<!-- Slide 3 -->
-										<div class="slideshow__item">
-											<img src="images/tennis.jpg" alt="Image 3">
-										</div>
-									</div>
-									<!-- Next/Prev Navigation -->
-									<a class="slideshow__nav--prev">&#10094;</a>
-									<a class="slideshow__nav--next">&#10095;</a>
-								</div>
-
-								<p>Die Beleuchtung der Tennishalle wird über einen Münzautomaten
-									gesteuert.
-									Der Preis beträgt <strong>4 x 1€</strong> pro Stunde. Die
-									Spielzeit beträgt 60 Minuten, inklusive der
-									Zeit für das Abziehen des Platzes.</p>
-							</section>
-						</div>
+					<div class="col-7 col-12-medium">
+						<section>
+							<h3>Hallensaison Preise</h3>
+							<table border="1">
+								<thead>
+									<tr>
+										<th>Montag bis Freitag</th>
+										<th>Abo 30 Wochen</th>
+										<th>10-er Karte</th>
+										<th>Einzelst.</th>
+									</tr>
+								</thead>
+								<tbody>
+									<tr>
+										<td>07:00 - 13:00 Uhr</td>
+										<td>470 €</td>
+										<td>190 €</td>
+										<td>21 €</td>
+									</tr>
+									<tr>
+										<td>13:00 - 16:00 Uhr</td>
+										<td>490 €</td>
+										<td>200 €</td>
+										<td>22 €</td>
+									</tr>
+									<tr>
+										<td>16:00 - 17:00 Uhr</td>
+										<td>560 €</td>
+										<td>220 €</td>
+										<td>23 €</td>
+									</tr>
+									<tr>
+										<td>17:00 - 23:00 Uhr</td>
+										<td>620 €</td>
+										<td>240 €</td>
+										<td>26 €</td>
+									</tr>
+								</tbody>
+								<thead>
+									<tr>
+										<th>Samstag und Sonntag</th>
+										<th></th>
+										<th></th>
+										<th></th>
+									</tr>
+								</thead>
+								<tbody>
+									<tr>
+										<td>07:00 - 23:00 Uhr</td>
+										<td>600 €</td>
+										<td>230 €</td>
+										<td>25 €</td>
+									</tr>
+								</tbody>
+							</table>
+						</section>
 					</div>
-					<div class="col-6 col-12-medium imp-medium">
-						<div id="content">
-							<section class="last">
-								<h3>Hallensaison Preise</h3>
-								<table border="1">
-									<thead>
-										<tr>
-											<th class="first-column">Montag bis Freitag</th>
-											<th>Abo 30 Wochen</th>
-											<th>10-er Karte</th>
-											<th>Einzelst.</th>
-										</tr>
-									</thead>
-									<tbody>
-										<tr>
-											<td class="first-column">07:00 - 13:00 Uhr</td>
-											<td>470 €</td>
-											<td>190 €</td>
-											<td>21 €</td>
-										</tr>
-										<tr>
-											<td class="first-column">13:00 - 16:00 Uhr</td>
-											<td>490 €</td>
-											<td>200 €</td>
-											<td>22 €</td>
-										</tr>
-										<tr>
-											<td class="first-column">16:00 - 17:00 Uhr</td>
-											<td>560 €</td>
-											<td>220 €</td>
-											<td>23 €</td>
-										</tr>
-										<tr>
-											<td class="first-column">17:00 - 23:00 Uhr</td>
-											<td>620 €</td>
-											<td>240 €</td>
-											<td>26 €</td>
-										</tr>
-									</tbody>
-									<thead>
-										<tr>
-											<th class="first-column">Samstag und Sonntag</th>
-											<th></th>
-											<th></th>
-											<th></th>
-										</tr>
-									</thead>
-									<tbody>
-										<tr>
-											<td class="first-column">07:00 - 23:00 Uhr</td>
-											<td>600 €</td>
-											<td>230 €</td>
-											<td>25 €</td>
-										</tr>
-									</tbody>
-								</table>
-								<h3>Sommersaison Preise zu allen Zeiten</h3>
-								<table border="1">
-									<thead>
-										<tr>
-											<th>Abo 20 Wochen</th>
-											<th>10-er Karte</th>
-											<th>Einzelst.</th>
-										</tr>
-									</thead>
-									<tbody>
-										<tr>
-											<td>220 €</td>
-											<td>130 €</td>
-											<td>15 €</td>
-										</tr>
-									</tbody>
-								</table>
-							</section>
-						</div>
+					<div class="col-5 col-12-medium">
+						<section>
+							<h3>Sommersaison Preise zu allen Zeiten</h3>
+							<table border="1">
+								<thead>
+									<tr>
+										<th>Abo 20 Wochen</th>
+										<th>10-er Karte</th>
+										<th>Einzelst.</th>
+									</tr>
+								</thead>
+								<tbody>
+									<tr>
+										<td>220 €</td>
+										<td>130 €</td>
+										<td>15 €</td>
+									</tr>
+								</tbody>
+							</table>
+							<p>Die Beleuchtung der Tennishalle wird über einen Münzautomaten
+								gesteuert.
+								Der Preis beträgt <strong>4 x 1€</strong> pro Stunde. Die
+								Spielzeit beträgt 60 Minuten, inklusive der
+								Zeit für das Abziehen des Platzes.</p>
+						</section>
 					</div>
 				</div>
 			</div>
-		</div>
 
-		<div id="secondary-wrapper">
+			<!-- Bookings -->
 			<div class="container">
-				<div id="content">
-					<!-- Content -->
-					<section>
-						<div class="heading-container">
-							<h3>Belegte Abo-Stunden für die Hallensaison 26/27 ab dem 14.09.2026</h3>
+				<section>
+					<div class="heading-container">
+						<h3>Belegte Abo-Stunden für die Hallensaison 26/27 ab dem 14.09.2026</h3>
 
-							<!-- Legend -->
-							<div class="legend">
-								<div class="legend-item" id="tennisplatz1">
-									<span class="legend-box"
-										style="background-color: rgba(16, 16, 199, 0.35);"></span>
-									<span class="legend-text">Tennisplatz 1</span>
-								</div>
-								<div class="legend-item" id="tennisplatz2">
-									<span class="legend-box"
-										style="background-color: rgba(199, 16, 40, 0.35);"></span>
-									<span class="legend-text">Tennisplatz 2</span>
-								</div>
-								<div class="legend-item" id="alle">
-									<span class="legend-box" style="background:
-									linear-gradient(45deg,
-									rgba(16, 16, 199, 0.5) 25%,
-										transparent 25%,
-										transparent 50%,
-									rgba(16, 16, 199, 0.5) 50%,
-									rgba(16, 16, 199, 0.5) 75%,
-										transparent 75%,
-										transparent),
-									linear-gradient(45deg,
-										rgba(199, 16, 40, 0.4) 0%,
-										transparent 0%,
-										transparent 25%,
-										rgba(199, 16, 40, 0.4) 25%,
-										rgba(199, 16, 40, 0.4) 50%,
-										transparent 50%,
-										transparent 75%,
-										rgba(199, 16, 40, 0.4) 75%,
-										rgba(199, 16, 40, 0.4) 100%);">
-									</span> Alle
-								</div>
-							</div>
+						<!-- Legend -->
+						<div class="legend">
+							<label class="legend-item" id="tennisplatz1">
+								<input type="radio" name="court" class="visually-hidden">
+								<span class="legend-box" style="background-color: rgba(16, 16, 199, 0.35);"></span>
+								<span class="legend-text">Tennisplatz 1</span>
+							</label>
+							<label class="legend-item" id="tennisplatz2">
+								<input type="radio" name="court" class="visually-hidden">
+								<span class="legend-box" style="background-color: rgba(199, 16, 40, 0.35);"></span>
+								<span class="legend-text">Tennisplatz 2</span>
+							</label>
+							<label class="legend-item" id="alle">
+								<input type="radio" name="court" class="visually-hidden">
+								<span class="legend-box" style="background: var(--both-courts);"></span>
+								Alle
+							</label>
 						</div>
+					</div>
 
-						<table class="calendar" border="1">
-							<thead>
-								<tr>
-									<th>Zeit</th>
-									<th data-abbr="Mo"><span>Montag</span></th>
-									<th data-abbr="Di"><span>Dienstag</span></th>
-									<th data-abbr="Mi"><span>Mittwoch</span></th>
-									<th data-abbr="Do"><span>Donnerstag</span></th>
-									<th data-abbr="Fr"><span>Freitag</span></th>
-									<th data-abbr="Sa"><span>Samstag</span></th>
-									<th data-abbr="So"><span>Sonntag</span></th>
-								</tr>
-							</thead>
-							<tbody>
-								<script>									
-									const data = [
-										{ time: "08:00-09:00", court1: ["", "", "", "", "", "", ""], court2: ["", "", "", "", "", "x", ""] },
-										{ time: "09:00-10:00", court1: ["", "", "x", "", "x", "x", "x"], court2: ["", "", "", "", "x", "x", "x"] },
-										{ time: "10:00-11:00", court1: ["x", "x", "x", "", "x", "x", "x"], court2: ["x", "x", "x", "x", "x", "x", "x"] },
-										{ time: "11:00-12:00", court1: ["x", "x", "x", "", "x", "x", "x"], court2: ["x", "x", "x", "x", "x", "x", "x"] },
-										{ time: "12:00-13:00", court1: ["", "", "", "", "x", "x", "x"], court2: ["", "", "", "x", "x", "x", "x"] },
-										{ time: "13:00-14:00", court1: ["x", "", "", "", "", "x", "x"], court2: ["x", "", "x", "", "", "x", ""] },
-										{ time: "14:00-15:00", court1: ["x", "x", "", "", "", "x", "x"], court2: ["x", "", "", "", "", "x", "x"] },
-										{ time: "15:00-16:00", court1: ["x", "", "", "x", "x", "x", ""], court2: ["x", "x", "x", "x", "x", "x", ""] },
-										{ time: "16:00-17:00", court1: ["x", "x", "x", "x", "x", "", ""], court2: ["x", "x", "x", "x", "x", "x", ""] },
-										{ time: "17:00-18:00", court1: ["x", "x", "x", "x", "x", "x", ""], court2: ["x", "x", "x", "x", "x", "x", ""] },
-										{ time: "18:00-19:00", court1: ["x", "x", "x", "x", "x", "x", ""], court2: ["x", "x", "x", "x", "x", "x", ""] },
-										{ time: "19:00-20:00", court1: ["x", "x", "x", "x", "x", "", ""], court2: ["x", "x", "x", "x", "x", "", ""] },
-										{ time: "20:00-21:00", court1: ["x", "x", "x", "x", "x", "", ""], court2: ["x", "x", "x", "x", "", "", ""] },
-										{ time: "21:00-22:00", court1: ["", "x", "x", "x", "", "", ""], court2: ["x", "x", "x", "x", "", "", ""] },
-										{ time: "22:00-23:00", court1: ["", "", "", "", "", "", ""], court2: ["", "", "", "", "", "", ""] },
-									];
-
-									function getClass(court1, court2) {
-										if (court1 === "x" && court2 === "x") {
-											return "crossed3";
-										} else if (court1 === "x") {
-											return "crossed1";
-										} else if (court2 === "x") {
-											return "crossed2";
-										} else {
-											return "";
-										}
-									}
-
-									data.forEach(entry => {
-										document.write(`<tr><td>${entry.time}</td>`);
-										for (let i = 0; i < 7; i++) {
-											const court1 = entry.court1[i];
-											const court2 = entry.court2[i];
-											document.write(`<td class="${getClass(court1, court2)}"></td>`);
-										}
-										document.write(`</tr>`);
-									});
-								</script>
-							</tbody>
-						</table>
-					</section>
-				</div>
+					<table class="calendar" border="1">
+						<thead>
+							<tr>
+								<th>Zeit</th>
+								<th data-abbr="Mo"><span>Montag</span></th>
+								<th data-abbr="Di"><span>Dienstag</span></th>
+								<th data-abbr="Mi"><span>Mittwoch</span></th>
+								<th data-abbr="Do"><span>Donnerstag</span></th>
+								<th data-abbr="Fr"><span>Freitag</span></th>
+								<th data-abbr="Sa"><span>Samstag</span></th>
+								<th data-abbr="So"><span>Sonntag</span></th>
+							</tr>
+						</thead>
+						<tbody></tbody>
+						<script src="assets/js/calendar.js"></script>
+						<script>
+							renderCalendar([
+								{ time: "08:00-09:00", court1: ["", "", "", "", "", "", ""], court2: ["", "", "", "", "", "x", ""] },
+								{ time: "09:00-10:00", court1: ["", "", "x", "", "x", "x", "x"], court2: ["", "", "", "", "x", "x", "x"] },
+								{ time: "10:00-11:00", court1: ["x", "x", "x", "", "x", "x", "x"], court2: ["x", "x", "x", "x", "x", "x", "x"] },
+								{ time: "11:00-12:00", court1: ["x", "x", "x", "", "x", "x", "x"], court2: ["x", "x", "x", "x", "x", "x", "x"] },
+								{ time: "12:00-13:00", court1: ["", "", "", "", "x", "x", "x"], court2: ["", "", "", "x", "x", "x", "x"] },
+								{ time: "13:00-14:00", court1: ["x", "", "", "", "", "x", "x"], court2: ["x", "", "x", "", "", "x", ""] },
+								{ time: "14:00-15:00", court1: ["x", "x", "", "", "", "x", "x"], court2: ["x", "", "", "", "", "x", "x"] },
+								{ time: "15:00-16:00", court1: ["x", "", "", "x", "x", "x", ""], court2: ["x", "x", "x", "x", "x", "x", ""] },
+								{ time: "16:00-17:00", court1: ["x", "x", "x", "x", "x", "", ""], court2: ["x", "x", "x", "x", "x", "x", ""] },
+								{ time: "17:00-18:00", court1: ["x", "x", "x", "x", "x", "x", ""], court2: ["x", "x", "x", "x", "x", "x", ""] },
+								{ time: "18:00-19:00", court1: ["x", "x", "x", "x", "x", "x", ""], court2: ["x", "x", "x", "x", "x", "x", ""] },
+								{ time: "19:00-20:00", court1: ["x", "x", "x", "x", "x", "", ""], court2: ["x", "x", "x", "x", "x", "", ""] },
+								{ time: "20:00-21:00", court1: ["x", "x", "x", "x", "x", "", ""], court2: ["x", "x", "x", "x", "", "", ""] },
+								{ time: "21:00-22:00", court1: ["", "x", "x", "x", "", "", ""], court2: ["x", "x", "x", "x", "", "", ""] },
+								{ time: "22:00-23:00", court1: ["", "", "", "", "", "", ""], court2: ["", "", "", "", "", "", ""] },
+							]);
+						</script>
+					</table>
+				</section>
 			</div>
 		</div>
 
 		<!-- Footer -->
 		<footer id="footer" class="container">
 			<div class="row">
-				<div class="col-3 col-6-medium col-12-small">
-					<!-- Impressum -->
+				<div class="col-3 col-6-medium">
+					<!-- Rechtliches -->
 					<section class="widget links">
-						<h3>Impressum</h3>
-						<p><a href="impressum.html">Impressum</a></p>
+						<h3>Rechtliches</h3>
+						<p><a href="impressum.html">Impressum</a><br />
+							<a href="datenschutz.html">Datenschutz</a></p>
 					</section>
 				</div>
 
-				<div class="col-3 col-6-medium col-12-small">
+				<div class="col-3 col-6-medium">
 
 					<!-- Opening Times -->
 					<section class="widget links">
@@ -499,7 +323,7 @@
 					</section>
 
 				</div>
-				<div class="col-3 col-6-medium col-12-small">
+				<div class="col-3 col-6-medium">
 
 					<!-- Contact -->
 					<section class="widget contact">
@@ -511,19 +335,19 @@
 					</section>
 
 				</div>
-				<div class="col-3 col-6-medium col-12-small">
+				<div class="col-3 col-6-medium">
 
 					<section class="widget contact">
 						<h3>Folgen Sie uns</h3>
 						<ul>
 							<li>
 								<a href="https://www.facebook.com/p/Sporttreff-Hagenbach-100063717167139/?locale=de_DE"
-									class="icon brands fa-facebook-f">
+									class="icon brands fa-facebook-f" aria-label="Facebook">
 								</a>
 							</li>
 							<li>
 								<a href="https://maps.app.goo.gl/TFnNfGRwzBPXpHkRA"
-									class="fas fa-map-marker-alt">
+									class="fas fa-map-marker-alt" aria-label="Google Maps">
 								</a>
 							</li>
 						</ul>
@@ -546,101 +370,8 @@
 
 	<!-- Scripts -->
 	<script src="assets/js/jquery.min.js"></script>
-	<script src="assets/js/jquery.dropotron.min.js"></script>
-	<script src="assets/js/browser.min.js"></script>
-	<script src="assets/js/breakpoints.min.js"></script>
 	<script src="assets/js/util.js"></script>
 	<script src="assets/js/main.js"></script>
-
-	<script>
-		document.addEventListener('DOMContentLoaded', () => {
-			const data = [
-			];
-
-			const tbody = document.querySelector('.calendar tbody');
-
-			data.forEach(entry => {
-				const row = document.createElement('tr');
-				const timeCell = document.createElement('td');
-				timeCell.textContent = entry.time;
-				row.appendChild(timeCell);
-
-				for (let i = 0; i < 7; i++) {
-					const cell = document.createElement('td');
-					const court1 = entry.court1[i];
-					const court2 = entry.court2[i];
-
-					if (court1 === "x" && court2 === "x") {
-						cell.classList.add('crossed3');
-					} else if (court1 === "x") {
-						cell.classList.add('crossed1');
-					} else if (court2 === "x") {
-						cell.classList.add('crossed2');
-					}
-
-					row.appendChild(cell);
-				}
-
-				tbody.appendChild(row);
-			});
-
-			function filterCalendar(court) {
-				const rows = document.querySelectorAll('.calendar tbody tr');
-				rows.forEach(row => {
-					const cells = Array.from(row.querySelectorAll('td')).slice(1);
-
-					cells.forEach(cell => {
-						if (cell.dataset.originalClass) {
-							cell.className = cell.dataset.originalClass;
-							delete cell.dataset.originalClass;
-						}
-
-						if (court === 'both') {
-							cell.style.visibility = 'visible';
-							cell.style.opacity = '1';
-						} else if (court === 'court1' && (cell.classList.contains('crossed1') || cell.classList.contains('crossed3'))) {
-							cell.style.visibility = 'visible';
-							cell.style.opacity = '1';
-							if (!cell.dataset.originalClass) {
-								cell.dataset.originalClass = cell.className;
-							}
-							cell.className = 'crossed1';
-						} else if (court === 'court2' && (cell.classList.contains('crossed2') || cell.classList.contains('crossed3'))) {
-							cell.style.visibility = 'visible';
-							cell.style.opacity = '1';
-							if (!cell.dataset.originalClass) {
-								cell.dataset.originalClass = cell.className;
-							}
-							cell.className = 'crossed2';
-						} else {
-							cell.style.visibility = 'hidden';
-							cell.style.opacity = '0';
-						}
-					});
-				});
-			}
-			document.getElementById('tennisplatz1').addEventListener('click', () => {
-				filterCalendar('court1');
-				document.getElementById('tennisplatz1').classList.add('active');
-				document.getElementById('tennisplatz2').classList.remove('active');
-				document.getElementById('alle').classList.remove('active');
-			});
-
-			document.getElementById('tennisplatz2').addEventListener('click', () => {
-				filterCalendar('court2');
-				document.getElementById('tennisplatz2').classList.add('active');
-				document.getElementById('tennisplatz1').classList.remove('active');
-				document.getElementById('alle').classList.remove('active');
-			});
-
-			document.getElementById('alle').addEventListener('click', () => {
-				filterCalendar('both');
-				document.getElementById('tennisplatz1').classList.remove('active');
-				document.getElementById('tennisplatz2').classList.remove('active');
-				document.getElementById('alle').classList.add('active');
-			});
-		});
-	</script>
 </body>
 
 </html>

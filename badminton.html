@@ -1,116 +1,12 @@
 <!DOCTYPE HTML>
-<html>
+<html lang="de">
 
 <head>
 	<title>Sporttreff Hagenbach</title>
 	<meta charset="utf-8" />
-	<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
 	<link rel="stylesheet" href="assets/css/main.css" />
-	<script src="assets/js/slideshow.js" defer></script>
-	<style>
-		.first-column {
-			width: auto;
-		}
-
-		table {
-			border-collapse: collapse;
-			width: 100%;
-		}
-
-		.calendar {
-			width: 100%;
-			margin-top: 5px;
-			border-collapse: collapse;
-			table-layout: fixed;
-		}
-
-		.calendar th,
-		.calendar td {
-			padding: 1px;
-			text-align: center;
-			border-right: 1px solid rgba(0, 0, 0, 0.1);
-		}
-
-		.calendar th:last-child,
-		.calendar td:last-child {
-			border-right: none;
-		}
-
-		.calendar td.crossed {
-			background: linear-gradient(45deg,
-					rgba(16, 16, 199, 0.35) 25%,
-					transparent 25%,
-					transparent 50%,
-					rgba(16, 16, 199, 0.35) 50%,
-					rgba(16, 16, 199, 0.35) 75%,
-					transparent 75%,
-					transparent);
-			background-size: 20px 20px;
-		}
-
-		@media only screen and (max-width: 600px) {
-			.calendar th::before {
-				content: attr(data-abbr);
-				display: block;
-			}
-
-			.calendar th {
-				font-size: 12px;
-				padding: 2px;
-			}
-
-			.calendar th span {
-				display: none;
-			}
-
-			.calendar td {
-				font-size: 12px;
-			}
-
-			.calendar {
-				table-layout: fixed;
-				border-collapse: collapse;
-				width: 100%;
-			}
-		}
-
-		.slideshow {
-			max-width: 600px;
-			margin: 0 auto;
-		}
-
-		.slideshow__item img {
-			width: 100%;
-			height: auto;
-		}
-
-		.heading-container {
-			display: flex;
-			justify-content: space-between;
-			align-items: center;
-		}
-
-		.legend {
-			display: flex;
-			gap: 20px;
-		}
-
-		.legend-item {
-			font-size: 18px;
-		}
-
-		.legend-box {
-			width: 20px;
-			height: 20px;
-			display: inline-block;
-		}
-
-		@media (max-width: 600px) {
-			.legend-item:has(span[style="background-color: rgba(16, 16, 199, 0.35);"]) {
-				margin-right: 1.5rem;
-			}
-		}
-	</style>
+	<link rel="stylesheet" href="assets/css/calendar.css" />
 </head>
 
 <body class="is-preload no-sidebar">
@@ -139,227 +35,195 @@
 		<!-- Main -->
 		<div id="main-wrapper">
 			<div class="container">
-				<div id="content">
-					<!-- Content -->
-					<article>
-						<h2>Badminton</h2>
-						<p>Badminton ist ein dynamischer und rasanter Sport, der Schnelligkeit, Präzision
-							und Reaktionsvermögen
-							fordert.
-							In unserer modernen Halle erwartet Sie ein professioneller Badminton-Court mit
-							gelenkschonendem Bodenbelag
-							und optimaler Federung, der für ein angenehmes Spielerlebnis sorgt.
-							Die hohen Decken bieten Ihnen die perfekte Umgebung für präzise Schläge und
-							strategische Spielzüge, ohne
-							Einschränkungen durch niedrige Raumhöhen.
-							Dank der leistungsstarken LED-Beleuchtung genießen Sie jederzeit beste
-							Sichtverhältnisse – ideal für
-							schnelle Ballwechsel und intensive Matches.
-							Egal ob Anfänger oder erfahrener Spieler, bei uns finden Sie die perfekten
-							Bedingungen, um Ihr Spiel zu
-							verbessern oder einfach nur mit Freunden eine spannende Partie zu spielen.</p>
+				<div class="row gtr-200">
+					<div class="col-7 col-12-medium">
+						<article>
+							<h2>Badminton</h2>
+							<p>Badminton ist ein dynamischer und rasanter Sport, der Schnelligkeit, Präzision
+								und Reaktionsvermögen
+								fordert.
+								In unserer modernen Halle erwartet Sie ein professioneller Badminton-Court mit
+								gelenkschonendem Bodenbelag
+								und optimaler Federung, der für ein angenehmes Spielerlebnis sorgt.
+								Die hohen Decken bieten Ihnen die perfekte Umgebung für präzise Schläge und
+								strategische Spielzüge, ohne
+								Einschränkungen durch niedrige Raumhöhen.
+								Dank der leistungsstarken LED-Beleuchtung genießen Sie jederzeit beste
+								Sichtverhältnisse – ideal für
+								schnelle Ballwechsel und intensive Matches.
+								Egal ob Anfänger oder erfahrener Spieler, bei uns finden Sie die perfekten
+								Bedingungen, um Ihr Spiel zu
+								verbessern oder einfach nur mit Freunden eine spannende Partie zu spielen.</p>
 
-						<p> Bitte beachten Sie, dass auf unserem Badminton-Court <strong>keine Schuhe mit
-								schwarzen Sohlen</strong>
-							erlaubt sind, um
-							den speziellen Bodenbelag zu schützen und eine optimale Spielfläche für alle
-							zu gewährleisten.
-							Zudem bitten wir darum, in der Halle keine Getränke mitzubringen, ausgenommen
-							Mineralwasser, um eine
-							saubere und angenehme Umgebung für alle Spieler sicherzustellen.
-							Vielen Dank für Ihr Verständnis und Ihre Kooperation!</p>
-					</article>
+							<p> Bitte beachten Sie, dass auf unserem Badminton-Court <strong>keine Schuhe mit
+									schwarzen Sohlen</strong>
+								erlaubt sind, um
+								den speziellen Bodenbelag zu schützen und eine optimale Spielfläche für alle
+								zu gewährleisten.
+								Zudem bitten wir darum, in der Halle keine Getränke mitzubringen, ausgenommen
+								Mineralwasser, um eine
+								saubere und angenehme Umgebung für alle Spieler sicherzustellen.
+								Vielen Dank für Ihr Verständnis und Ihre Kooperation!</p>
+						</article>
+					</div>
+					<div class="col-5 col-12-medium">
+						<img class="photo" src="images/badminton.jpg" alt="Badmintonschläger mit Federbällen">
+					</div>
 				</div>
 			</div>
 		</div>
 
 		<div id="secondary-wrapper">
+
+			<!-- Prices -->
 			<div class="container">
 				<div class="row gtr-200">
-					<div class="col-6 col-12-medium">
-						<div id="sidebar">
-							<section>
-								<!-- Slideshow Container -->
-								<div class="slideshow">
-									<div class="slideshow__list">
-										<!-- Slide 1 -->
-										<div class="slideshow__item">
-											<img src="images/badminton.jpg" alt="Image 1">
-										</div>
-										<!-- Slide 2 -->
-										<div class="slideshow__item">
-											<img src="images/badminton.jpg" alt="Image 2">
-										</div>
-										<!-- Slide 3 -->
-										<div class="slideshow__item">
-											<img src="images/badminton.jpg" alt="Image 3">
-										</div>
-									</div>
-									<!-- Next/Prev Navigation -->
-									<a class="slideshow__nav--prev">&#10094;</a>
-									<a class="slideshow__nav--next">&#10095;</a>
-								</div>
-
-								<p>Die Beleuchtung der Badmintonhalle wird über einen Münzautomaten
-									gesteuert.
-									Der Preis beträgt <strong>2 x 1€</strong> pro Stunde.</p>
-							</section>
-						</div>
+					<div class="col-7 col-12-medium">
+						<section>
+							<h3>Hallensaison Preise</h3>
+							<table border="1">
+								<thead>
+									<tr>
+										<th>Montag bis Freitag</th>
+										<th>Abo 30 Wochen</th>
+										<th>10-er Karte</th>
+										<th>Einzelst.</th>
+									</tr>
+								</thead>
+								<tbody>
+									<tr>
+										<td>07:30 - 16:30 Uhr</td>
+										<td>360 €</td>
+										<td>140 €</td>
+										<td>16 €</td>
+									</tr>
+									<tr>
+										<td>16:30 - 21:30 Uhr</td>
+										<td>420 €</td>
+										<td>160 €</td>
+										<td>18 €</td>
+									</tr>
+									<tr>
+										<td>21:30 - 22:30 Uhr</td>
+										<td>360 €</td>
+										<td>140 €</td>
+										<td>16 €</td>
+									</tr>
+								</tbody>
+								<thead>
+									<tr>
+										<th>Samstag und Sonntag</th>
+										<th></th>
+										<th></th>
+										<th></th>
+									</tr>
+								</thead>
+								<tbody>
+									<tr>
+										<td>07:30 - 22:30 Uhr</td>
+										<td>330 €</td>
+										<td>130 €</td>
+										<td>15 €</td>
+									</tr>
+								</tbody>
+							</table>
+						</section>
 					</div>
-					<div class="col-6 col-12-medium imp-medium">
-						<div id="content">
-							<section class="last">
-								<h3>Hallensaison Preise</h3>
-								<table border="1">
-									<thead>
-										<tr>
-											<th class="first-column">Montag bis Freitag</th>
-											<th>Abo 30 Wochen</th>
-											<th>10-er Karte</th>
-											<th>Einzelst.</th>
-										</tr>
-									</thead>
-									<tbody>
-										<tr>
-											<td class="first-column">07:30 - 16:30 Uhr</td>
-											<td>360 €</td>
-											<td>140 €</td>
-											<td>16 €</td>
-										</tr>
-										<tr>
-											<td class="first-column">16:30 - 21:30 Uhr</td>
-											<td>420 €</td>
-											<td>160 €</td>
-											<td>18 €</td>
-										</tr>
-										<tr>
-											<td class="first-column">21:30 - 22:30 Uhr</td>
-											<td>360 €</td>
-											<td>140 €</td>
-											<td>16 €</td>
-										</tr>
-									</tbody>
-									<thead>
-										<tr>
-											<th class="first-column">Samstag und Sonntag</th>
-											<th></th>
-											<th></th>
-											<th></th>
-										</tr>
-									</thead>
-									<tbody>
-										<tr>
-											<td class="first-column">07:30 - 22:30 Uhr</td>
-											<td>330 €</td>
-											<td>130 €</td>
-											<td>15 €</td>
-										</tr>
-									</tbody>
-								</table>
-								<h3>Sommersaison Preise zu allen Zeiten</h3>
-								<table border="1">
-									<thead>
-										<tr>
-											<th>Abo 20 Wochen</th>
-											<th>10-er Karte</th>
-											<th>Einzelst.</th>
-										</tr>
-									</thead>
-									<tbody>
-										<tr>
-											<td>220 €</td>
-											<td>130 €</td>
-											<td>15 €</td>
-										</tr>
-									</tbody>
-								</table>
-							</section>
-						</div>
+					<div class="col-5 col-12-medium">
+						<section>
+							<h3>Sommersaison Preise zu allen Zeiten</h3>
+							<table border="1">
+								<thead>
+									<tr>
+										<th>Abo 20 Wochen</th>
+										<th>10-er Karte</th>
+										<th>Einzelst.</th>
+									</tr>
+								</thead>
+								<tbody>
+									<tr>
+										<td>220 €</td>
+										<td>130 €</td>
+										<td>15 €</td>
+									</tr>
+								</tbody>
+							</table>
+							<p>Die Beleuchtung der Badmintonhalle wird über einen Münzautomaten
+								gesteuert.
+								Der Preis beträgt <strong>2 x 1€</strong> pro Stunde.</p>
+						</section>
 					</div>
 				</div>
 			</div>
-		</div>
 
-		<div id="secondary-wrapper">
+			<!-- Bookings -->
 			<div class="container">
-				<div id="content">
-					<!-- Content -->
-					<section>
-						<div class="heading-container">
-							<h3>Belegte Abo-Stunden</h3>
+				<section>
+					<div class="heading-container">
+						<h3>Belegte Abo-Stunden</h3>
 
-							<!-- Legend -->
-							<div class="legend">
-								<div class="legend-item">
-									<span class="legend-box"
-										style="background-color: rgba(16, 16, 199, 0.35);"></span>
-									Belegt
-								</div>
+						<!-- Legend -->
+						<div class="legend">
+							<div class="legend-item">
+								<span class="legend-box"
+									style="background-color: rgba(16, 16, 199, 0.35);"></span>
+								Belegt
 							</div>
 						</div>
+					</div>
 
-						<table class="calendar" border="1">
-					        <thead>
-					            <tr>
-					                <th>Zeit</th>
-					                <th data-abbr="Mo"><span>Montag</span></th>
-					                <th data-abbr="Di"><span>Dienstag</span></th>
-					                <th data-abbr="Mi"><span>Mittwoch</span></th>
-					                <th data-abbr="Do"><span>Donnerstag</span></th>
-					                <th data-abbr="Fr"><span>Freitag</span></th>
-					                <th data-abbr="Sa"><span>Samstag</span></th>
-					                <th data-abbr="So"><span>Sonntag</span></th>
-					            </tr>
-					        </thead>
-					        <tbody>
-					            <script>
-					                const data = [
-					                    { time: "07:30-08:30", days: ["", "", "", "", "", "", ""] },
-					                    { time: "08:30-09:30", days: ["", "", "", "", "", "", ""] },
-					                    { time: "09:30-10:30", days: ["", "", "", "", "", "", ""] },
-					                    { time: "10:30-11:30", days: ["", "", "", "", "", "", ""] },
-					                    { time: "11:30-12:30", days: ["", "", "", "", "", "", ""] },
-					                    { time: "12:30-13:30", days: ["", "", "", "", "", "", ""] },
-					                    { time: "13:30-14:30", days: ["", "", "", "", "", "", ""] },
-					                    { time: "14:30-15:30", days: ["", "x", "", "", "", "", ""] },
-					                    { time: "15:30-16:30", days: ["", "x", "", "", "x", "", ""] },
-					                    { time: "16:30-17:30", days: ["", "x", "", "x", "x", "", ""] },
-					                    { time: "17:30-18:30", days: ["", "x", "x", "x", "x", "", ""] },
-					                    { time: "18:30-19:30", days: ["x", "x", "", "", "", "", ""] },
-					                    { time: "19:30-20:30", days: ["x", "x", "", "x", "", "", ""] },
-					                    { time: "20:30-21:30", days: ["", "", "", "", "", "", ""] },
-					                    { time: "21:30-22:30", days: ["", "", "", "", "", "", ""] },
-					                ];
-					
-					                data.forEach(entry => {
-					                    let rowHtml = `<tr><td>${entry.time}</td>`;
-					                    entry.days.forEach(day => {
-					                        const className = day === "x" ? "crossed" : "";
-					                        rowHtml += `<td class="${className}"></td>`;
-					                    });
-					                    rowHtml += `</tr>`;
-					                    document.write(rowHtml);
-					                });
-					            </script>
-					        </tbody>
-						</table>
-					</section>
-				</div>
+					<table class="calendar" border="1">
+					<thead>
+						<tr>
+						<th>Zeit</th>
+						<th data-abbr="Mo"><span>Montag</span></th>
+						<th data-abbr="Di"><span>Dienstag</span></th>
+						<th data-abbr="Mi"><span>Mittwoch</span></th>
+						<th data-abbr="Do"><span>Donnerstag</span></th>
+						<th data-abbr="Fr"><span>Freitag</span></th>
+						<th data-abbr="Sa"><span>Samstag</span></th>
+						<th data-abbr="So"><span>Sonntag</span></th>
+						</tr>
+					</thead>
+						<tbody></tbody>
+						<script src="assets/js/calendar.js"></script>
+						<script>
+							renderCalendar([
+								{ time: "07:30-08:30", court1: ["", "", "", "", "", "", ""] },
+								{ time: "08:30-09:30", court1: ["", "", "", "", "", "", ""] },
+								{ time: "09:30-10:30", court1: ["", "", "", "", "", "", ""] },
+								{ time: "10:30-11:30", court1: ["", "", "", "", "", "", ""] },
+								{ time: "11:30-12:30", court1: ["", "", "", "", "", "", ""] },
+								{ time: "12:30-13:30", court1: ["", "", "", "", "", "", ""] },
+								{ time: "13:30-14:30", court1: ["", "", "", "", "", "", ""] },
+								{ time: "14:30-15:30", court1: ["", "x", "", "", "", "", ""] },
+								{ time: "15:30-16:30", court1: ["", "x", "", "", "x", "", ""] },
+								{ time: "16:30-17:30", court1: ["", "x", "", "x", "x", "", ""] },
+								{ time: "17:30-18:30", court1: ["", "x", "x", "x", "x", "", ""] },
+								{ time: "18:30-19:30", court1: ["x", "x", "", "", "", "", ""] },
+								{ time: "19:30-20:30", court1: ["x", "x", "", "x", "", "", ""] },
+								{ time: "20:30-21:30", court1: ["", "", "", "", "", "", ""] },
+								{ time: "21:30-22:30", court1: ["", "", "", "", "", "", ""] },
+							]);
+						</script>
+					</table>
+				</section>
 			</div>
 		</div>
 
 		<!-- Footer -->
 		<footer id="footer" class="container">
 			<div class="row">
-				<div class="col-3 col-6-medium col-12-small">
-					<!-- Impressum -->
+				<div class="col-3 col-6-medium">
+					<!-- Rechtliches -->
 					<section class="widget links">
-						<h3>Impressum</h3>
-						<p><a href="impressum.html">Impressum</a></p>
+						<h3>Rechtliches</h3>
+						<p><a href="impressum.html">Impressum</a><br />
+							<a href="datenschutz.html">Datenschutz</a></p>
 					</section>
 				</div>
 
-				<div class="col-3 col-6-medium col-12-small">
+				<div class="col-3 col-6-medium">
 
 					<!-- Opening Times -->
 					<section class="widget links">
@@ -370,7 +234,7 @@
 					</section>
 
 				</div>
-				<div class="col-3 col-6-medium col-12-small">
+				<div class="col-3 col-6-medium">
 
 					<!-- Contact -->
 					<section class="widget contact">
@@ -382,19 +246,19 @@
 					</section>
 
 				</div>
-				<div class="col-3 col-6-medium col-12-small">
+				<div class="col-3 col-6-medium">
 
 					<section class="widget contact">
 						<h3>Folgen Sie uns</h3>
 						<ul>
 							<li>
 								<a href="https://www.facebook.com/p/Sporttreff-Hagenbach-100063717167139/?locale=de_DE"
-									class="icon brands fa-facebook-f">
+									class="icon brands fa-facebook-f" aria-label="Facebook">
 								</a>
 							</li>
 							<li>
 								<a href="https://maps.app.goo.gl/TFnNfGRwzBPXpHkRA"
-									class="fas fa-map-marker-alt">
+									class="fas fa-map-marker-alt" aria-label="Google Maps">
 								</a>
 							</li>
 						</ul>
@@ -417,9 +281,6 @@
 
 	<!-- Scripts -->
 	<script src="assets/js/jquery.min.js"></script>
-	<script src="assets/js/jquery.dropotron.min.js"></script>
-	<script src="assets/js/browser.min.js"></script>
-	<script src="assets/js/breakpoints.min.js"></script>
 	<script src="assets/js/util.js"></script>
 	<script src="assets/js/main.js"></script>
 </body>
